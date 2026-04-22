@@ -1,9 +1,9 @@
 package dev.hazoe.kafkademo.producer;
 
+import dev.hazoe.kafkademo.config.KafkaTopicProperties;
 import dev.hazoe.kafkademo.model.Order;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Service;
@@ -16,12 +16,11 @@ public class OrderProducer {
     private static final Logger log = LoggerFactory.getLogger(OrderProducer.class);
 
     private final KafkaTemplate<String, Order> kafkaTemplate;
+    private final String ordersTopic;
 
-    @Value("${kafka.topic.orders}")
-    private String ordersTopic;
-
-    public OrderProducer(KafkaTemplate<String, Order> kafkaTemplate) {
+    public OrderProducer(KafkaTemplate<String, Order> kafkaTemplate, KafkaTopicProperties topicProperties) {
         this.kafkaTemplate = kafkaTemplate;
+        this.ordersTopic = topicProperties.orders();
     }
 
     public void sendOrder(Order order) {
